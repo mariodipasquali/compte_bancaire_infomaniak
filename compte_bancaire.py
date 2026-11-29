@@ -797,11 +797,11 @@ function appliquerCadres(){
   menu_cat.classList.toggle('on',cat);
   voile.style.display = (ech||cat)?'block':'none';
 }
-# Sur un serveur : le bouton ⏻ Quitter est retiré de l'interface et la route
-# /api/arret est neutralisée — une application exposée au web ne doit pas
-# pouvoir être arrêtée depuis un navigateur.
+// Sur un serveur : le bouton ⏻ Quitter est retiré de l'interface et la route
+// /api/arret est neutralisée — une application exposée au web ne doit pas
+// pouvoir être arrêtée depuis un navigateur.
 async function quitter(){
-  toast('ℹ Arrêt désactivé sur le serveur : utilisez systemctl stop compte_bancaire.')}
+  toast("ℹ Arrêt désactivé sur le serveur : utilisez systemctl stop compte_bancaire.")}
 f_date.value=new Date().toISOString().slice(0,10);
 appliquerCadres();
 load();
