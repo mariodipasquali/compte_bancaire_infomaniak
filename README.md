@@ -71,7 +71,9 @@ htpasswd -B /etc/nginx/.htpasswd_compte utilisateur  # changer le mot de passe
 3. `/api/arret` répond désormais `403` systématiquement (impossible
    d'arrêter l'application depuis un navigateur) ;
 4. arrêt propre uniquement par `systemctl stop/restart` (la sauvegarde
-   `VACUUM INTO` du démarrage couvre l'intégrité des données).
+   `VACUUM INTO` du démarrage couvre l'intégrité des données) ;
+5. **mode sombre** : suit la préférence du système + bouton 🌙/☀️ dans
+   l'en-tête, choix mémorisé par navigateur (comme l'app Mots de passe).
 
 ## Sauvegardes
 

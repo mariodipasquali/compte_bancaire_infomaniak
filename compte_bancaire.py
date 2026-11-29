@@ -487,7 +487,12 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tenue de compte</title>
 <style>
-:root{--bleu:#4f46e5;--bleu-2:#4338ca;--fond:#f2f4f8;--carte:#fff;--texte:#1c2130;--texte2:#616a80;--bord:#e4e7ef;--ok:#16a34a;--ko:#dc2626;--ombre:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);--rayon:14px}
+:root{--bleu:#4f46e5;--bleu-2:#4338ca;--fond:#f2f4f8;--carte:#fff;--texte:#1c2130;--texte2:#616a80;--bord:#e4e7ef;--ok:#16a34a;--ko:#dc2626;--ombre:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);--rayon:14px;--fond-2:#fafbfe;--survol:#f7f8fd;--survol-2:#f5f6fb;--bord-2:#eef0f5;--bord-fort:#c7cbe0;--pointe:#a3a9ba;--edit-fond:#eef2ff;--seg-fond:#e8eaf2;--seg-hover:rgba(255,255,255,.6);--pill-fond:#eef2ff;--tag-fond:#f1f3f9;--danger-fond:#fee2e2;--danger-texte:#b91c1c;--danger-fond-2:#fecaca;--danger-bord:#fecaca;--toast-fond:#1c2130;--toast-texte:#fff}
+/* mode sombre : suit la préférence système, sauf choix explicite (bouton 🌙) */
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=clair]){--bleu:#818cf8;--bleu-2:#6366f1;--fond:#12141d;--carte:#1c2130;--texte:#e8eaf2;--texte2:#9aa3b8;--bord:#2c3245;--ok:#4ade80;--ko:#f87171;--ombre:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.4);--fond-2:#232839;--survol:#232839;--survol-2:#2c3245;--bord-2:#232839;--bord-fort:#3d4560;--pointe:#7c839a;--edit-fond:#1e2439;--seg-fond:#232839;--seg-hover:rgba(255,255,255,.15);--pill-fond:#2a2f4a;--tag-fond:#232839;--danger-fond:#7f1d1d;--danger-texte:#fca5a5;--danger-fond-2:#991b1b;--danger-bord:#7f1d1d;--toast-fond:#e8eaf2;--toast-texte:#12141d}
+}
+:root[data-theme=sombre]{--bleu:#818cf8;--bleu-2:#6366f1;--fond:#12141d;--carte:#1c2130;--texte:#e8eaf2;--texte2:#9aa3b8;--bord:#2c3245;--ok:#4ade80;--ko:#f87171;--ombre:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.4);--fond-2:#232839;--survol:#232839;--survol-2:#2c3245;--bord-2:#232839;--bord-fort:#3d4560;--pointe:#7c839a;--edit-fond:#1e2439;--seg-fond:#232839;--seg-hover:rgba(255,255,255,.15);--pill-fond:#2a2f4a;--tag-fond:#232839;--danger-fond:#7f1d1d;--danger-texte:#fca5a5;--danger-fond-2:#991b1b;--danger-bord:#7f1d1d;--toast-fond:#e8eaf2;--toast-texte:#12141d}
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:var(--fond);color:var(--texte);-webkit-font-smoothing:antialiased}
 header{position:sticky;top:0;z-index:50;background:linear-gradient(120deg,#1e1b4b,#312e81 55%,#4338ca);color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;box-shadow:0 2px 12px rgba(30,27,75,.25)}
@@ -502,25 +507,25 @@ header button.danger{margin-left:auto}
 main{max-width:1600px;margin:24px auto;padding:0 16px;display:grid;gap:20px}
 section{background:var(--carte);border:1px solid var(--bord);border-radius:var(--rayon);padding:20px;box-shadow:var(--ombre);min-width:0;overflow-x:auto}
 section.cadre{border-color:var(--bord)}
-section.rouge{border-color:#fecaca}
+section.rouge{border-color:var(--danger-bord)}
 h2{margin:0 0 14px;font-size:1.05rem;font-weight:700;color:var(--texte);display:flex;align-items:center;gap:9px}
 h2::before{content:"";width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,var(--bleu),#818cf8);flex:none}
 form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 label{display:flex;flex-direction:column;font-size:.74rem;color:var(--texte2);font-weight:600;gap:5px;letter-spacing:.03em;text-transform:uppercase}
 label span::after{content:" *";visibility:hidden}
 label:has(>input[required]) span::after{visibility:visible;color:var(--ko);font-weight:700}
-input,select{padding:8px 10px;border:1.5px solid var(--bord);border-radius:9px;font-size:.9rem;background:#fff;color:var(--texte);max-width:100%;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
+input,select{padding:8px 10px;border:1.5px solid var(--bord);border-radius:9px;font-size:.9rem;background:var(--carte);color:var(--texte);max-width:100%;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(79,70,229,.14)}
 button{padding:8px 16px;border:1px solid transparent;border-radius:9px;background:linear-gradient(135deg,var(--bleu),var(--bleu-2));color:#fff;font-weight:600;font-size:.88rem;cursor:pointer;transition:filter .15s,transform .05s,box-shadow .15s;box-shadow:0 1px 2px rgba(79,70,229,.35)}
 button:hover{filter:brightness(1.08)}
 button:active{transform:translateY(1px)}
 button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.35)}
-button.sec{background:#fff;color:var(--texte);border-color:var(--bord);box-shadow:var(--ombre)}
-button.sec:hover{filter:none;background:#f5f6fb}
+button.sec{background:var(--carte);color:var(--texte);border-color:var(--bord);box-shadow:var(--ombre)}
+button.sec:hover{filter:none;background:var(--survol-2)}
 header button.sec{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:none}
 header button.sec:hover{background:rgba(255,255,255,.2)}
-button.danger{background:#fee2e2;color:#b91c1c;box-shadow:none}
-button.danger:hover{filter:none;background:#fecaca}
+button.danger{background:var(--danger-fond);color:var(--danger-texte);box-shadow:none}
+button.danger:hover{filter:none;background:var(--danger-fond-2)}
 header button.danger{background:rgba(239,68,68,.85);color:#fff}
 header button.danger:hover{background:#ef4444}
 .on{background:var(--ok);color:#fff;border-color:transparent;box-shadow:0 1px 2px rgba(22,163,74,.4)}
@@ -528,28 +533,28 @@ header button.danger:hover{background:#ef4444}
 header button.on{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 td button{padding:4px 10px;font-size:.82rem;border-radius:8px;box-shadow:none}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{padding:9px 10px;border-bottom:1px solid #eef0f5;text-align:left;overflow-wrap:break-word;min-width:0}
+th,td{padding:9px 10px;border-bottom:1px solid var(--bord-2);text-align:left;overflow-wrap:break-word;min-width:0}
 #ebody th,#ebody td{padding:6px 8px}
 th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--texte2)}
 tbody tr{transition:background .12s}
-tbody tr:hover td{background:#f7f8fd}
+tbody tr:hover td{background:var(--survol)}
 .montant{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .pos{color:var(--ok)} .neg{color:var(--ko)}
-tr.pointe td{color:#a3a9ba}
-tr.edit td{background:#eef2ff}
+tr.pointe td{color:var(--pointe)}
+tr.edit td{background:var(--edit-fond)}
 .filtres{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
 .filtres>b{color:var(--texte2);font-size:.85rem}
-.seg{display:inline-flex;background:#e8eaf2;border-radius:10px;padding:3px;gap:2px}
+.seg{display:inline-flex;background:var(--seg-fond);border-radius:10px;padding:3px;gap:2px}
 .seg button{background:transparent;color:var(--texte2);box-shadow:none;border-radius:8px;font-weight:600;padding:6px 14px}
-.seg button:hover{filter:none;background:rgba(255,255,255,.6)}
-.seg button.on{background:#fff;color:var(--bleu);box-shadow:var(--ombre)}
+.seg button:hover{filter:none;background:var(--seg-hover)}
+.seg button.on{background:var(--carte);color:var(--bleu);box-shadow:var(--ombre)}
 #f_search{flex:1;min-width:220px}
-.pill{padding:4px 12px;border-radius:20px;font-size:.75rem;background:#eef2ff;color:var(--bleu);font-weight:600}
+.pill{padding:4px 12px;border-radius:20px;font-size:.75rem;background:var(--pill-fond);color:var(--bleu);font-weight:600}
 .ech-inactive{opacity:.45;text-decoration:line-through}
 .cache{display:none}
 .vide{text-align:center;color:var(--texte2);padding:28px 10px!important;font-style:italic}
-.badge{background:#eef2ff;color:var(--bleu);padding:2px 8px;border-radius:10px;font-size:.68rem;font-weight:600}
-.tag{display:inline-block;background:#f1f3f9;border:1px solid var(--bord);padding:2px 10px;border-radius:20px;font-size:.78rem;font-weight:600;color:var(--texte2);white-space:nowrap}
+.badge{background:var(--pill-fond);color:var(--bleu);padding:2px 8px;border-radius:10px;font-size:.68rem;font-weight:600}
+.tag{display:inline-block;background:var(--tag-fond);border:1px solid var(--bord);padding:2px 10px;border-radius:20px;font-size:.78rem;font-weight:600;color:var(--texte2);white-space:nowrap}
 .layout{display:block}
 .grid2{display:contents}
 #voile{position:fixed;inset:0;background:rgba(15,18,34,.45);backdrop-filter:blur(3px);z-index:99;display:none}
@@ -563,19 +568,20 @@ section.modal h2{padding-right:40px}
 @media(max-width:700px){.ctgrid{grid-template-columns:1fr}}
 h3.ct{margin:0;font-size:.75rem;color:var(--texte2);text-transform:uppercase;letter-spacing:.05em}
 .ctlist{margin-top:10px;display:flex;flex-direction:column;gap:5px;max-height:46vh;overflow-y:auto;padding-right:2px}
-.ctrow{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--bord);border-radius:10px;font-size:.85rem;background:#fafbfe;transition:border-color .12s,background .12s}
-.ctrow:hover{border-color:#c7cbe0;background:#fff}
+.ctrow{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--bord);border-radius:10px;font-size:.85rem;background:var(--fond-2);transition:border-color .12s,background .12s}
+.ctrow:hover{border-color:var(--bord-fort);background:var(--carte)}
 .ctrow .nom{flex:1;overflow-wrap:anywhere;font-weight:600}
 .ctrow .nb{color:var(--texte2);font-size:.72rem;white-space:nowrap}
 .ctrow button{padding:2px 9px;font-size:.78rem}
-#btn_plus{width:100%;margin-top:12px;background:#fff;color:var(--bleu);border:1.5px dashed #c7cbe0;box-shadow:none;font-weight:600}
-#btn_plus:hover{filter:none;background:#eef2ff;border-color:var(--bleu)}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;background:#1c2130;color:#fff;padding:11px 20px;border-radius:12px;font-size:.9rem;box-shadow:0 8px 24px rgba(15,18,34,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw}
+#btn_plus{width:100%;margin-top:12px;background:var(--carte);color:var(--bleu);border:1.5px dashed var(--bord-fort);box-shadow:none;font-weight:600}
+#btn_plus:hover{filter:none;background:var(--pill-fond);border-color:var(--bleu)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;background:var(--toast-fond);color:var(--toast-texte);padding:11px 20px;border-radius:12px;font-size:.9rem;box-shadow:0 8px 24px rgba(15,18,34,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw}
 #toast.visible{opacity:1;transform:translateX(-50%) translateY(-4px)}
 </style></head><body>
 <header><h1>📒 Tenue De Compte Bancaire</h1>
 <span class="solde">Solde : <b id="solde"></b></span>
 <span class="solde">Pointé : <b id="soldeP"></b></span>
+<button class="sec" id="btn_theme" title="Basculer mode clair/sombre">🌙</button>
 <button class="sec" onclick="exportCSV()">⬇ Export CSV</button>
 <button class="sec" id="menu_ech" onclick="toggleCadre('ech')" title="Afficher/masquer le cadre Échéances">📅 Échéances</button>
 <button class="sec" id="menu_cat" onclick="toggleCadre('cat')" title="Afficher/masquer le cadre Catégories">🏷️ Catégories</button>
@@ -802,8 +808,26 @@ function appliquerCadres(){
 // pouvoir être arrêtée depuis un navigateur.
 async function quitter(){
   toast("ℹ Arrêt désactivé sur le serveur : utilisez systemctl stop compte_bancaire.")}
+// mode clair/sombre : suit le système par défaut, mémorisé si basculé
+function themeActuel(){
+  const t=document.documentElement.getAttribute('data-theme');
+  if(t)return t;
+  return (window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair';
+}
+function appliquerTheme(){
+  const t=localStorage.getItem('theme');
+  if(t)document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('btn_theme').textContent=(themeActuel()==='sombre')?'☀️':'🌙';
+}
+document.getElementById('btn_theme').onclick=function(){
+  const nv=(themeActuel()==='sombre')?'clair':'sombre';
+  document.documentElement.setAttribute('data-theme',nv);
+  localStorage.setItem('theme',nv);
+  document.getElementById('btn_theme').textContent=(nv==='sombre')?'☀️':'🌙';
+};
 f_date.value=new Date().toISOString().slice(0,10);
 appliquerCadres();
+appliquerTheme();
 load();
 </script></body></html>"""
 
