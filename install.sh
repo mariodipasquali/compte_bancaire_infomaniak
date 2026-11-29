@@ -47,6 +47,9 @@ echo "   application demarree sur 127.0.0.1:8000 (invisible d'Internet)"
 echo "== 4/6  Mot de passe (Basic Auth) =="
 read -rp "Nom d'utilisateur : " UTILISATEUR
 htpasswd -B -c /etc/nginx/.htpasswd_compte "$UTILISATEUR"
+# le processus nginx lit ce fichier sous l'identite www-data :
+# il faut donc lui en donner l'acces, sinon erreur 500 sur tout le site
+chown root:www-data /etc/nginx/.htpasswd_compte
 chmod 640 /etc/nginx/.htpasswd_compte
 
 echo "== 5/6  nginx =="
