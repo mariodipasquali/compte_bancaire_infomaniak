@@ -33,6 +33,7 @@ fi
 echo "== 2/6  Dossier $APPLI_DIR =="
 mkdir -p "$APPLI_DIR"
 cp "$SRC_DIR/compte_bancaire.py" "$APPLI_DIR/"
+[ -f "$SRC_DIR/favicon.png" ] && cp "$SRC_DIR/favicon.png" "$APPLI_DIR/"
 chown -R www-data:www-data "$APPLI_DIR"
 chmod 750 "$APPLI_DIR"
 

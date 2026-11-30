@@ -486,7 +486,7 @@ PAGE = """<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tenue de compte</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%92</text></svg>">
+<link rel="icon" type="image/png" href="/favicon.png">
 <style>
 :root{--bleu:#4f46e5;--bleu-2:#4338ca;--fond:#f2f4f8;--carte:#fff;--texte:#1c2130;--texte2:#616a80;--bord:#e4e7ef;--ok:#16a34a;--ko:#dc2626;--ombre:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);--rayon:14px;--fond-2:#fafbfe;--survol:#f7f8fd;--survol-2:#f5f6fb;--bord-2:#eef0f5;--bord-fort:#c7cbe0;--pointe:#a3a9ba;--edit-fond:#eef2ff;--seg-fond:#e8eaf2;--seg-hover:rgba(255,255,255,.6);--pill-fond:#eef2ff;--tag-fond:#f1f3f9;--danger-fond:#fee2e2;--danger-texte:#b91c1c;--danger-fond-2:#fecaca;--danger-bord:#fecaca;--toast-fond:#1c2130;--toast-texte:#fff}
 /* mode sombre : suit la préférence système, sauf choix explicite (bouton 🌙) */
@@ -867,7 +867,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlparse(self.path)
-        if u.path in ("/", "/index.html"):
+        if u.path == "/favicon.png":
+            # favicon a cote du script (dossier de l'application)
+            chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  "favicon.png")
+            if not os.path.isfile(chemin):
+                self.send_error(404); return
+            data = open(chemin, "rb").read()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+        elif u.path in ("/", "/index.html"):
             data = PAGE.replace("%%TOKEN%%", TOKEN).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
