@@ -888,6 +888,10 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(data)
         elif u.path == "/api/data":
+            # rattrapage des echeances a chaque consultation : le service tournant
+            # en permanence, la generation au demarrage seule ne suffit pas quand
+            # un 1er du mois passe sans redemarrage
+            generer_echeances()
             q = dict(parse_qsl(u.query))
             db = get_db()
             try:
